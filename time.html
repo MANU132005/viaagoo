@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Time Slot</title>
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            text-align: center;
+            color: rgb(228, 228, 206);
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('./pexels-joshua-albanese-1263114-2403193.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -2;
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: rgba(13, 11, 11, 0.9);
+            color: rgb(244, 232, 232);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .navbar a {
+            color: rgb(233, 225, 225);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        
+        .navbar a:hover {
+            color: #ec6f6f;
+        }
+        
+        .time-selector {
+            margin: 100px auto;
+            padding: 20px;
+            background-color: rgba(238, 231, 231, 0.9);
+            border-radius: 10px;
+            max-width: 600px;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .time-selector h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: black;
+        }
+        
+        .time-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .time-options button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #f4c2c2;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            transition: all 0.3s ease;
+        }
+        
+        .time-options button:hover {
+            background-color: #ec6f6f;
+            transform: scale(1.02);
+        }
+        
+        .custom-time, .custom-days {
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .custom-time input, .custom-days input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #b65555;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .date-picker {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .date-picker input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            width: 45%;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .confirm-button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #f4c2c2;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            transition: all 0.3s ease;
+            animation: blink 1s infinite;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .confirm-button:hover {
+            background-color: #ec6f6f;
+            animation: none;
+            transform: scale(1.05);
+        }
+
+        /* Confirmation Modal Styles */
+        .confirmation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            color: #333;
+        }
+
+        .modal-content h3 {
+            color: #ec6f6f;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .selection-details {
+            text-align: left;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .modal-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .edit-button {
+            background-color: #f4c2c2;
+            color: #333;
+        }
+
+        .edit-button:hover {
+            background-color: #ec6f6f;
+            color: white;
+        }
+
+        .proceed-button {
+            background-color: #ec6f6f;
+            color: white;
+        }
+
+        .proceed-button:hover {
+            background-color: #d15e5e;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                margin-bottom: 10px;
+                gap: 10px;
+            }
+            
+            .logo {
+                height: 60px;
+                margin-bottom: 5px;
+            }
+            
+            .navbar a {
+                margin: 8px 0;
+                font-size: 1em;
+            }
+            
+            .time-selector {
+                margin: 80px auto;
+                padding: 15px;
+                width: 90%;
+            }
+            
+            .time-selector h2 {
+                font-size: 1.5em;
+            }
+            
+            .date-picker {
+                flex-direction: column;
+            }
+            
+            .date-picker input {
+                width: 100%;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .modal-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Navigation Bar -->
+        <div class="navbar">
+            <div class="logo-container">
+                <img src="./a4a0801a-2ba9-4571-a244-823120e79c2b.jpg" alt="VIAGGO Logo" class="logo">
+                <span>VIAAGOO - Your Travel Partner</span>
+            </div>
+            <div>
+                <a href="#">Get App</a>
+                <a href="#">Chat with Us</a>
+                <a href="#">Sign In</a>
+            </div>
+        </div>
+
+        <!-- Time Selection Interface -->
+        <div class="time-selector">
+            <h2>Choose Your Preferred Time Slot</h2>
+            <div class="time-options">
+                <button onclick="selectTime('Morning (6:00 AM - 11:59 AM)')">Morning (6:00 AM - 11:59 AM)</button>
+                <button onclick="selectTime('Afternoon (12:00 PM - 4:00 PM)')">Afternoon (12:00 PM - 4:00 PM)</button>
+                <button onclick="selectTime('Evening (4:00 PM - 8:00 PM)')">Evening (4:00 PM - 8:00 PM)</button>
+                <button onclick="selectTime('Night (8:00 PM - 11:59 PM)')">Night (8:00 PM - 11:59 PM)</button>
+                <button onclick="showCustomTime()">Custom Time (24 Hours)</button>
+            </div>
+            <div class="custom-time" id="custom-time">
+                <input type="text" id="custom-time-input" placeholder="Enter custom time (e.g., 14:30)">
+            </div>
+
+            <h2 style="margin-top: 30px;">Choose Your Preferred Days</h2>
+            <div class="time-options">
+                <button onclick="selectDays('Weekdays (Mon - Fri)')">Weekdays (Mon - Fri)</button>
+                <button onclick="selectDays('Weekends (Sat - Sun)')">Weekends (Sat - Sun)</button>
+                <button onclick="selectDays('All Days')">All Days</button>
+                <button onclick="showCustomDays()">Custom Date Range</button>
+            </div>
+            <div class="custom-days" id="custom-days">
+                <div class="date-picker">
+                    <input type="text" id="from-date" placeholder="From Date">
+                    <input type="text" id="to-date" placeholder="To Date">
+                </div>
+            </div>
+
+            <!-- Confirm Button -->
+            <button class="confirm-button" onclick="validateSelections()">Confirm</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmation-modal">
+        <div class="modal-content">
+            <h3>Confirm Your Selection</h3>
+            <div class="selection-details" id="selection-details">
+                <!-- Details will be inserted here by JavaScript -->
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-button edit-button" onclick="closeModal()">Edit Selection</button>
+                <button class="modal-button proceed-button" onclick="proceedToNextPage()">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Global variables to store selections
+        let selectedTime = "";
+        let selectedDays = "";
+        let fromDatePicker, toDatePicker;
+
+        // Initialize date pickers when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load any previously saved selections
+            const savedTime = localStorage.getItem('travel-time');
+            const savedDays = localStorage.getItem('travel-days');
+            
+            if (savedTime && savedTime !== "Not selected") {
+                selectedTime = savedTime;
+                // Highlight the saved time button if it's a preset option
+                document.querySelectorAll('.time-options button').forEach(btn => {
+                    if (btn.textContent.includes(savedTime)) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Show custom time if it was a custom value
+                if (!['Morning', 'Afternoon', 'Evening', 'Night'].some(opt => savedTime.includes(opt))) {
+                    document.getElementById('custom-time-input').value = savedTime;
+                    document.getElementById('custom-time').style.display = 'block';
+                }
+            }
+            
+            if (savedDays && savedDays !== "Not selected") {
+                selectedDays = savedDays;
+                // Highlight the saved days button if it's a preset option
+                document.querySelectorAll('.time-options button').forEach(btn => {
+                    if (btn.textContent.includes(savedDays.replace(' (Mon - Fri)', '')) || 
+                        btn.textContent.includes(savedDays.replace(' (Sat - Sun)', ''))) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Show custom dates if it was a custom range
+                if (savedDays.includes(' to ')) {
+                    const [from, to] = savedDays.split(' to ');
+                    document.getElementById('from-date').value = from;
+                    document.getElementById('to-date').value = to;
+                    document.getElementById('custom-days').style.display = 'block';
+                }
+            }
+            
+            // Initialize date pickers
+            fromDatePicker = flatpickr("#from-date", {
+                dateFormat: "Y-m-d",
+                minDate: "today",
+                onChange: function(selectedDates, dateStr) {
+                    toDatePicker.set("minDate", dateStr);
+                }
+            });
+
+            toDatePicker = flatpickr("#to-date", {
+                dateFormat: "Y-m-d",
+                minDate: "today",
+            });
+        });
+
+        // Handle Time Selection
+        function selectTime(time) {
+            // Remove active class from all time buttons
+            document.querySelectorAll('.time-options button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            selectedTime = time;
+            document.getElementById('custom-time').style.display = 'none';
+            document.getElementById('custom-time-input').value = '';
+        }
+
+        // Show Custom Time Input
+        function showCustomTime() {
+            // Remove active class from all time buttons
+            document.querySelectorAll('.time-options button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const customTimeDiv = document.getElementById('custom-time');
+            customTimeDiv.style.display = 'block';
+            selectedTime = "";
+            document.getElementById('custom-time-input').focus();
+        }
+
+        // Handle Days Selection
+        function selectDays(days) {
+            // Remove active class from all days buttons
+            document.querySelectorAll('.time-options button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            selectedDays = days;
+            document.getElementById('custom-days').style.display = 'none';
+            document.getElementById('from-date').value = '';
+            document.getElementById('to-date').value = '';
+        }
+
+        // Show Custom Days Input
+        function showCustomDays() {
+            // Remove active class from all days buttons
+            document.querySelectorAll('.time-options button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const customDaysDiv = document.getElementById('custom-days');
+            customDaysDiv.style.display = 'block';
+            selectedDays = "";
+            document.getElementById('from-date').focus();
+        }
+
+        // Validate selections before showing confirmation
+        function validateSelections() {
+            const customTimeInput = document.getElementById('custom-time-input');
+            const fromDate = document.getElementById('from-date').value;
+            const toDate = document.getElementById('to-date').value;
+
+            // Handle Custom Time
+            if (customTimeInput.value) {
+                selectedTime = customTimeInput.value;
+            }
+
+            // Handle Custom Date Range
+            if (fromDate && toDate) {
+                selectedDays = `${fromDate} to ${toDate}`;
+            }
+
+            if (!selectedTime || !selectedDays) {
+                // Visual feedback for missing selections
+                const timeSelector = document.querySelector('.time-selector');
+                timeSelector.style.boxShadow = '0 0 10px rgba(236, 111, 111, 0.8)';
+                setTimeout(() => {
+                    timeSelector.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+                }, 1000);
+                
+                alert("Please select both time slot and days");
+                return;
+            }
+
+            // Save selections to localStorage (using keys that match summary page)
+            localStorage.setItem('travel-time', selectedTime);
+            localStorage.setItem('travel-days', selectedDays);
+            
+            showConfirmationModal();
+        }
+
+        // Show confirmation modal with selected details
+        function showConfirmationModal() {
+            const modal = document.getElementById('confirmation-modal');
+            const detailsDiv = document.getElementById('selection-details');
+            
+            detailsDiv.innerHTML = `
+                <p><strong>Time Slot:</strong> ${selectedTime}</p>
+                <p><strong>Days:</strong> ${selectedDays}</p>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        // Close the confirmation modal
+        function closeModal() {
+            document.getElementById('confirmation-modal').style.display = 'none';
+        }
+
+        // Proceed to next page
+        function proceedToNextPage() {
+            // Redirect to the next page
+            window.location.href = "range.html";
+        }
+    </script>
+</body>
+</html>

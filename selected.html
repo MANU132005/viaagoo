@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Travel Preferences Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: rgb(228, 228, 206);
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Background image with blur */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('./pexels-caleboquendo-34598094.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -1;
+        }
+        
+        /* Dark overlay for better readability */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: #0d0b0b;
+            color: rgb(247, 240, 240);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar a {
+            color: rgb(234, 222, 222);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: 0.3s ease;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: crimson;
+        }
+        h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: black;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+        .preference-summary {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .preference-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: rgba(220, 20, 60, 0.1);
+            border-radius: 5px;
+        }
+        .preference-label {
+            font-weight: bold;
+            color: #333;
+        }
+        .preference-value {
+            color: crimson;
+            font-weight: bold;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .back-button, .confirm-button {
+            padding: 12px 25px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .back-button {
+            background-color: #666;
+            color: white;
+        }
+        .back-button:hover {
+            background-color: #555;
+        }
+        .confirm-button {
+            background-color: crimson;
+            color: white;
+        }
+        .confirm-button:hover {
+            background-color: #d22323;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            .logo-container {
+                flex-direction: column;
+                margin-bottom: 10px;
+                gap: 10px;
+            }
+            .logo {
+                height: 60px;
+                margin-bottom: 5px;
+            }
+            .navbar a {
+                margin: 8px 0;
+                font-size: 1em;
+            }
+            .container {
+                margin: 30px auto;
+                padding: 20px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .back-button, .confirm-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar with Logo -->
+    <div class="navbar">
+        <div class="logo-container">
+            <img src="./a4a0801a-2ba9-4571-a244-823120e79c2b.jpg" alt="VIAGGO Logo" class="logo">
+            <span>VIAAGOO- Your Travel Partner</span>
+        </div>
+        <div>
+            <a href="#">Get App</a>
+            <a href="#">Chat with Us</a>
+            <a href="#">Sign In</a>
+        </div>
+    </div>
+
+    <!-- Summary of Selected Preferences -->
+    <div class="container">
+        <h1>Your Travel Preferences Summary</h1>
+        
+        <div class="preference-summary">
+            <h2>Travel Details</h2>
+            <div class="preference-item">
+                <span class="preference-label">Number of people:</span>
+                <span class="preference-value" id="destination-type">Not selected</span>
+            </div>
+            <div class="preference-item">
+                <span class="preference-label">Date:</span>
+                <span class="preference-value" id="start-point">Not selected</span>
+            </div>
+            <div class="preference-item">
+                <span class="preference-label">Travel Time:</span>
+                <span class="preference-value" id="travel-time">Not selected</span>
+            </div>
+            <div class="preference-item">
+                <span class="preference-label">Travel Range:</span>
+                <span class="preference-value" id="travel-range">Not selected</span>
+            </div>
+        </div>
+        
+        <div class="preference-summary">
+            <h2>Style & Budget</h2>
+            <div class="preference-item">
+                <span class="preference-label">Aesthetic Preference:</span>
+                <span class="preference-value" id="aesthetic-pref">Not selected</span>
+            </div>
+            <div class="preference-item">
+                <span class="preference-label">Budget:</span>
+                <span class="preference-value" id="budget">Not selected</span>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="back-button" onclick="window.history.back()">Back to Edit</button>
+            <button class="confirm-button" onclick="confirmPreferences()">Confirm & Find My Perfect Trip</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to get a parameter from localStorage or URL
+        function getParam(key) {
+            // First try to get from localStorage
+            const storedValue = localStorage.getItem(key);
+            if (storedValue) return storedValue;
+            return 'Not selected';
+        }
+
+        // Load all preferences when page loads
+        function loadPreferences() {
+    document.getElementById('destination-type').textContent = 
+        getParam('npeople') || 'Not selected';
+    document.getElementById('start-point').textContent = 
+        getParam('travel-days') || 'Not selected';
+    document.getElementById('travel-time').textContent = 
+        getParam('travel-time') || 'Not selected';
+    document.getElementById('travel-range').textContent = 
+        getParam('travel-range') || 'Not selected';
+    document.getElementById('aesthetic-pref').textContent = 
+        getParam('aesthetic-pref') || 'Not selected';
+    document.getElementById('budget').textContent = 
+        getParam('budget') || 'Not selected';
+}
+        function confirmPreferences() {
+            // Collect all preferences
+            const preferences = {
+                destinationType: document.getElementById('destination-type').textContent,
+                startPoint: document.getElementById('start-point').textContent,
+                travelTime: document.getElementById('travel-time').textContent,
+                travelRange: document.getElementById('travel-range').textContent,
+                aestheticPref: document.getElementById('aesthetic-pref').textContent,
+                budget: document.getElementById('budget').textContent
+            };
+            
+            // Store in localStorage for later use
+            localStorage.setItem('travelPreferences', JSON.stringify(preferences));
+            
+            // In a real app, you would send this to your server
+            console.log("Saving preferences:", preferences);
+            
+   
+        }
+        
+        // Load preferences when page loads
+        window.onload = loadPreferences;
+    </script>
+</body>
+</html>

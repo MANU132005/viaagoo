@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | VIAAGOO-</title>
+    <style>
+        /* PRESERVE EXACT NAVIGATION BAR FROM SLIDE 1 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: #070707;
+            color: rgb(247, 240, 240);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar a {
+            color: rgb(244, 236, 236);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* NEW ABOUT US CONTENT STYLING */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        .about-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .about-title {
+            color: #6e48aa;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            position: relative;
+        }
+        .about-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: #9d50bb;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .about-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .about-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .highlight {
+            color: #9d50bb;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            .about-container {
+                margin: 20px;
+                padding: 20px;
+            }
+            .about-title {
+                font-size: 1.8em;
+            }
+            .about-image {
+                margin: 20px 0;
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- EXACT SAME NAVIGATION BAR AS SLIDE 1 -->
+    <div class="navbar">
+        <div class="logo-container">
+            <img src="./viaggo_logo-removebg-preview.png" alt="VIAGGO Logo" class="logo">
+            <span>VIAGGO - Your Travel Partner</span>
+        </div>
+        <div>
+            <a href="#">Get App</a>
+            <a href="#">Chat with Us</a>
+            <a href="#">Sign In</a>
+        </div>
+    </div>
+
+    <!-- NEW ABOUT US CONTENT -->
+    <div class="about-container">
+        <h1 class="about-title">About VIAGGO</h1>
+        
+        <!-- INSERTED IMAGE -->
+        <img src="./viaggo_logo-removebg-preview.png" 
+             alt="Travel Planning Concept" 
+             class="about-image">
+        
+        <div class="about-content">
+            <p>Welcome to <span class="highlight">VIAGGO</span>, the revolutionary  platform that transforms how you plan travel. Our intelligent system crafts personalized trips in minutes by analyzing your budget, dates, and interests to generate perfect itineraries.</p>
+            
+            <p>Whether you're planning a romantic date, family vacation, or solo adventure, VIAGGO suggests destinations, activities, and accommodations with real-time data and local insights. Collaborate with friends, adjust plans with budget filters, and book everything seamlessly through our partners.</p>
+            
+            <p>Our system automatically adapts for weather, crowds, and seasonal events, ensuring a stress-free experience. With downloadable itineraries and social sharing, your dream trip is just a few clicks away. Say goodbye to hours of research - we make travel planning instant, smart, and fun!</p>
+            
+            <p>At VIAGGO, we believe everyone deserves a perfect vacation without the hassle of endless planning. Our planner combines millions of data points with human-curated recommendations to deliver trips you'll love.</p>
+            
+            <p>Try VIAGGO today and experience the future of travel planning - where your perfect itinerary is created in minutes, not months!</p>
+        </div>
+    </div>
+</body>
+</html>

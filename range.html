@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Travel Range</title>
+    <style>
+        /* Full page background setup */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: rgb(228, 228, 206);
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Blurred background image */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('./pexels-pixabay-63324.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -2;
+        }
+        
+        /* Dark overlay for better readability */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        /* Content container */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: rgba(13, 11, 11, 0.9);
+            color: rgb(244, 232, 232);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar a {
+            color: rgb(235, 225, 225);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        .navbar a:hover {
+            color: #d58b8b;
+            text-decoration: none;
+        }
+        .range-selector {
+            margin: 100px auto;
+            padding: 20px;
+            background-color: rgba(233, 90, 90, 0.9);
+            border-radius: 10px;
+            max-width: 600px;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .range-selector h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .range-selector select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #cc5858;
+            font-size: 1em;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .custom-range {
+            display: none;
+            margin-top: 10px;
+        }
+        .custom-range input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #cc5858;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .range-selector a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: rgb(229, 65, 65);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: blink 1s infinite;
+        }
+        .range-selector a:hover {
+            background-color: #bb5555;
+            transform: scale(1.05);
+            animation: none;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            .logo-container {
+                flex-direction: column;
+                margin-bottom: 10px;
+                gap: 10px;
+            }
+            .logo {
+                height: 60px;
+                margin-bottom: 5px;
+            }
+            .navbar a {
+                margin: 8px 0;
+                font-size: 1em;
+            }
+            .range-selector {
+                margin: 80px auto;
+                padding: 15px;
+                width: 90%;
+            }
+            .range-selector h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Navigation Bar with Larger Logo -->
+        <div class="navbar">
+            <div class="logo-container">
+                <img src="./a4a0801a-2ba9-4571-a244-823120e79c2b.jpg" alt="VIAGGO Logo" class="logo">
+                <span>VIAAGOO - Your Travel Partner</span>
+            </div>
+            <div>
+                <a href="#">Get App</a>
+                <a href="#">Chat with Us</a>
+                <a href="#">Sign In</a>
+            </div>
+        </div>
+
+        <div class="range-selector">
+            <h2>Select Your Travel Range</h2>
+            <select id="range" onchange="handleRangeChange(this)">
+                <option value="" disabled selected>Select a range</option>
+                <option value="0-5 km">0-5 km</option>
+                <option value="5-10 km">5-10 km</option>
+                <option value="10-20 km">10-20 km</option>
+                <option value="20-30 km">20-30 km</option>
+                <option value="30-50 km">30-50 km</option>
+                <option value="50-75 km">50-75 km</option>
+                <option value="75-100 km">75-100 km</option>
+                <option value="100-150 km">100-150 km</option>
+                <option value="150-200 km">150-200 km</option>
+                <option value="200+ km">200+ km</option>
+                <option value="custom">Custom Range</option>
+            </select>
+            <div class="custom-range" id="custom-range">
+                <input type="text" id="custom-range-input" placeholder="Enter custom range (e.g., 250 km)">
+            </div>
+            <a href="#" onclick="handleConfirm(event)">Confirm</a>
+        </div>
+    </div>
+
+    <script>
+        // Load saved range if exists
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedRange = localStorage.getItem('travel-range');
+            if (savedRange && savedRange !== "Not selected") {
+                // Check if saved range is a custom value
+                const select = document.getElementById('range');
+                const options = Array.from(select.options).map(opt => opt.value);
+                
+                if (options.includes(savedRange)) {
+                    select.value = savedRange;
+                } else {
+                    // It's a custom value
+                    select.value = 'custom';
+                    document.getElementById('custom-range').classList.add('active');
+                    document.getElementById('custom-range-input').value = savedRange;
+                }
+            }
+        });
+
+        // Handle Range Selection Change
+        function handleRangeChange(select) {
+            const customRangeDiv = document.getElementById('custom-range');
+            if (select.value === 'custom') {
+                customRangeDiv.classList.add('active');
+                document.getElementById('custom-range-input').focus();
+            } else {
+                customRangeDiv.classList.remove('active');
+                document.getElementById('custom-range-input').value = '';
+            }
+        }
+
+        // Handle Confirm Button Click
+        function handleConfirm(event) {
+            event.preventDefault();
+            
+            const rangeSelect = document.getElementById('range');
+            const customRangeInput = document.getElementById('custom-range-input');
+            let selectedRange;
+
+            if (rangeSelect.value === 'custom') {
+                if (!customRangeInput.value.trim()) {
+                    // Visual feedback for missing custom range
+                    const rangeSelector = document.querySelector('.range-selector');
+                    rangeSelector.style.boxShadow = '0 0 10px rgba(229, 65, 65, 0.8)';
+                    setTimeout(() => {
+                        rangeSelector.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+                    }, 1000);
+                    alert("Please enter a custom range");
+                    return;
+                }
+                selectedRange = customRangeInput.value.trim();
+            } else if (rangeSelect.value) {
+                selectedRange = rangeSelect.options[rangeSelect.selectedIndex].text;
+            } else {
+                alert("Please select a travel range");
+                return;
+            }
+
+            // Save to localStorage using the key expected by summary page
+            localStorage.setItem('travel-range', selectedRange);
+            
+            // Redirect to next page
+            window.location.href = "asthetic.html";
+        }
+    </script>
+</body>
+</html>

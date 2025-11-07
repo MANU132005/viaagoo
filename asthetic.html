@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Aesthetics</title>
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        /* Full page background setup */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: rgb(228, 228, 206);
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Blurred background image */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('./pexels-ashar-mirza-2148003869-29882453.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -2;
+        }
+        
+        /* Dark overlay for better readability */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        /* Content container */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: rgba(13, 11, 11, 0.9);
+            color: rgb(244, 232, 232);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar a {
+            color: rgb(233, 225, 225);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        .navbar a:hover {
+            color: #ec6f6f;
+            text-decoration: none;
+        }
+        .container {
+            margin: 100px auto;
+            padding: 20px;
+            background-color: rgba(238, 231, 231, 0.9);
+            border-radius: 10px;
+            max-width: 600px;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .container h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .aesthetic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .aesthetic-option {
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            border: none;
+        }
+        .aesthetic-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+        .selected {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transform: scale(1.02);
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .confirm-button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #f4c2c2;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            transition: all 0.3s ease;
+            animation: blink 1s infinite;
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .confirm-button:hover {
+            background-color: #ec6f6f;
+            animation: none;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            .logo-container {
+                flex-direction: column;
+                margin-bottom: 10px;
+                gap: 10px;
+            }
+            .logo {
+                height: 60px;
+                margin-bottom: 5px;
+            }
+            .navbar a {
+                margin: 8px 0;
+                font-size: 1em;
+            }
+            .container {
+                margin: 80px auto;
+                padding: 15px;
+                width: 90%;
+            }
+            .container h2 {
+                font-size: 1.5em;
+            }
+            .aesthetic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Navigation Bar with Larger Logo -->
+        <div class="navbar">
+            <div class="logo-container">
+                <img src="./a4a0801a-2ba9-4571-a244-823120e79c2b.jpg" alt="VIAGGO Logo" class="logo">
+                <span>VIAAGOO - Your Travel Partner</span>
+            </div>
+            <div>
+                <a href="#">Get App</a>
+                <a href="#">Chat with Us</a>
+                <a href="#">Sign In</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2> Choose Your Travel Aesthetics</h2>
+            <div class="aesthetic-grid">
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Adventure & Thrill')">🏔🚀 Adventure & Thrill</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Relaxation & Peace')">🏖🌿 Relaxation & Peace</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Romantic Escape')">💖🌹 Romantic Escape</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Party & Nightlife')">🎉🍸 Party & Nightlife</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Cultural & Heritage')">🏛📜 Cultural & Heritage</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Family Fun & Leisure')">👨‍👩‍👧‍👦🎡 Family Fun & Leisure</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Snow & Winter Wonderland')">❄🏂 Snow & Winter Wonderland</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Budget-Friendly Backpacking')">🎒💰 Budget-Friendly Backpacking</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Spiritual & Wellness Retreat')">🧘‍♂🙏 Spiritual & Wellness Retreat</button>
+                <button class="aesthetic-option" onclick="selectAesthetic(this, 'Movie & Entertainment Getaway')">🎬🍿 Movie & Entertainment Getaway</button>
+            </div>
+            
+            <!-- Confirm Button -->
+            <a href="#" class="confirm-button" onclick="handleConfirm(event)">Confirm</a>
+        </div>
+    </div>
+
+    <script>
+        // Use the key that matches your summary page's expectation
+        const AESTHETIC_KEY = 'aesthetic-pref';
+        let selectedAesthetic = "";
+
+        // Load saved aesthetic preference if exists
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedAesthetic = localStorage.getItem(AESTHETIC_KEY);
+            if (savedAesthetic && savedAesthetic !== "Not selected") {
+                // Find and highlight the saved option
+                document.querySelectorAll('.aesthetic-option').forEach(option => {
+                    if (option.textContent.includes(savedAesthetic)) {
+                        selectAesthetic(option, savedAesthetic);
+                        option.setAttribute('data-selected', 'true');
+                    }
+                });
+            }
+        });
+
+        function selectAesthetic(element, aesthetic) {
+            // Remove 'selected' class from all options
+            document.querySelectorAll('.aesthetic-option').forEach(option => {
+                option.classList.remove('selected');
+                option.removeAttribute('data-selected');
+            });
+
+            // Add 'selected' class to the clicked option
+            element.classList.add('selected');
+            element.setAttribute('data-selected', 'true');
+            selectedAesthetic = aesthetic;
+        }
+
+        function handleConfirm(event) {
+            event.preventDefault();
+            
+            if (!selectedAesthetic) {
+                // Visual feedback for missing selection
+                const container = document.querySelector('.container');
+                container.style.boxShadow = '0 0 10px rgba(236, 111, 111, 0.8)';
+                setTimeout(() => {
+                    container.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+                }, 1000);
+                alert("Please select an aesthetic preference");
+                return;
+            }
+
+            // Save to localStorage using the key expected by summary page
+            localStorage.setItem(AESTHETIC_KEY, selectedAesthetic);
+            
+            // Redirect to next page
+            window.location.href = "budget.html";
+        }
+    </script>
+</body>
+</html>

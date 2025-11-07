@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f0f0f0;
+            background-image: url('travel-background.jpg');
+            background-size: cover;
+            background-position: center;
+            color: rgb(228, 228, 206);
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: #070707;
+            color: rgb(247, 240, 240);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar a {
+            color: rgb(244, 236, 236);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .contain {
+            height: 300px;
+            background-image: url(./copy-space-group-friends-floor.jpg);
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-content: center;
+            position: relative;
+            padding: 200px;
+        }
+        .contain::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: inherit;
+            background-position: inherit;
+            background-size: inherit;
+            filter: blur(7px);
+            z-index: 0;
+        }
+        .contain > * {
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        #get-started {
+            animation: blink 1.5s infinite;
+            width: 100px;
+            margin-left: 500px;
+            margin-top: 40px;
+            color: whitesmoke;
+            height: 40px;
+            background-color: #f67016;
+            border-radius: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        #get-started:hover {
+            animation: none;
+            opacity: 1;
+            background-color: #d15e06;
+        }
+        #h12 {
+            color:rgb(247, 240, 236);
+            font-size: 50px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+        }
+        .modal.open .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #333;
+            width: 300px;
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+        .modal-content input[type="range"] {
+            width: 100%;
+            margin: 20px 0;
+        }
+        .modal-content p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .modal-content button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: crimson;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .modal-content button:hover {
+            background-color: #d22323;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            .logo-container {
+                flex-direction: column;
+                margin-bottom: 10px;
+                gap: 10px;
+            }
+            .logo {
+                height: 60px;
+                margin-bottom: 5px;
+            }
+            .navbar a {
+                margin: 8px 0;
+                font-size: 1em;
+            }
+            #get-started {
+                margin-left: auto;
+                margin-right: auto;
+                width: 80%;
+            }
+            #h12 {
+                font-size: 2em;
+                color: red;
+            }
+            .contain {
+                padding: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo-container">
+            <img src="./a4a0801a-2ba9-4571-a244-823120e79c2b.jpg" alt="VIAGGO Logo" class="logo">
+            <span>VIAAGOO - Your Travel Partner</span>
+        </div>
+        <div>
+            <a href="#">Get App</a>
+            <a href="#">Chat with Us</a>
+            <a href="#">Sign In</a>
+        </div>
+    </div>
+    
+    <div class="modal" id="people-modal">
+        <div class="modal-content">
+            <h2>Select Number of People</h2>
+            <input type="range" id="people-slider" min="0" max="40" value="0">
+            <p>Number of People: <span id="people-count">0</span></p>
+            <button id="confirm-people">Confirm</button>
+        </div>
+    </div>
+
+    <div class="contain">
+        <h1 id="h12" style="color: black;">Hey, how many of you are ready to pack your bags?</h1>
+        <button id="get-started">Get Started</button>
+    </div>
+
+    <script>
+        // Open Modal on "Get Started" Button Click
+        document.getElementById('get-started').addEventListener('click', () => {
+            const modal = document.getElementById('people-modal');
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('open');
+            }, 10);
+        });
+
+        // Update Slider Value
+        const slider = document.getElementById('people-slider');
+        const peopleCount = document.getElementById('people-count');
+        slider.addEventListener('input', () => {
+            peopleCount.textContent = slider.value;
+            localStorage.setItem('npeople',slider.value);
+        });
+
+        // Redirect to time.html on Confirm (no alert)
+        document.getElementById('confirm-people').addEventListener('click', () => {
+            const modal = document.getElementById('people-modal');
+            modal.classList.remove('open');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                window.location.href = "./time.html"; // Direct redirect
+            }, 500);
+        });
+    </script>
+</body>
+</html>
